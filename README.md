@@ -101,8 +101,8 @@ is created, the same method both saves the reservation and decrements the event'
 out of sync with the reservations that caused it, and the validation that guards against
 overbooking sits right next to the write it protects.
 
-For this assignment a single `create()` method is enough. In a high-concurrency
+For this assignment, I have used a single `create()` method. In a high-concurrency
 production system, two users could read the same `available_seats` before either writes,
 so both bookings would succeed and oversell the event. The fix is to wrap the read,
 check, and write in a `transaction.atomic()` block with row locking
-(`select_for_update()`), which is a topic for a later session.
+(`select_for_update()`).
