@@ -64,41 +64,25 @@ A reservation is rejected (`400`) when:
 - the event is not `upcoming` or `ongoing`, or
 - the requested seats exceed the event's `available_seats` (overbooking).
 
-## Sample Requests
+## Sample Requests - Postman Screenshots
 
 **Create an event** — `POST /api/events/`
 
-```json
-{
-  "title": "PyCon India 2025",
-  "venue": "NIMHANS Convention Centre, Bangalore",
-  "date": "2025-09-20",
-  "total_seats": 500,
-  "available_seats": 500,
-  "status": "upcoming"
-}
-```
+![1783274244595](image/README/1783274244595.png)
 
 **Reserve seats** — `POST /api/reservations/`
 
-```json
-{
-  "event": 1,
-  "attendee_name": "Priya Sharma",
-  "attendee_email": "priya@example.com",
-  "seats_reserved": 2
-}
-```
+![1783274338329](image/README/1783274338329.png)
 
 **Overbooking response** — `400 Bad Request`
 
-```json
-{ "non_field_errors": ["Only 1 seat(s) available."] }
-```
+![1783274397058](image/README/1783274397058.png)
 
 **Cancel a reservation** — `POST /api/reservations/1/cancel/`
 
 No request body needed. Returns the updated reservation with `status: "cancelled"`.
+
+![1783274439811](image/README/1783274439811.png)
 
 ## Request Logging
 
